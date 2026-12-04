@@ -477,6 +477,12 @@ void WeightUpdater::CreateGlobalTree(caf::SRGlobal* input_srglobal){
     // Weight map entry (e.g., dep dials)
     auto it = map_resp_to_respless.find( sph.systParamId );
 
+    srglobal.wgts.xsec_params.back().id = int(pid);
+
+    srglobal.wgts.xsec_params.back().vals.clear();
+    std::vector<double> paramVars = sph.isCorrection ? std::vector<double>(1, sph.centralParamValue) : sph.paramVariations;
+    for(const auto& v: paramVars) srglobal.wgts.xsec_params.back().vals.push_back(v);
+
     if(it!=map_resp_to_respless.end()){
 
       for(const auto depdialid: it->second){
@@ -484,16 +490,7 @@ void WeightUpdater::CreateGlobalTree(caf::SRGlobal* input_srglobal){
         std::vector<double> paramVars_dep = sph_dep.isCorrection ? std::vector<double>(1, sph_dep.centralParamValue) : sph_dep.paramVariations;
         std::vector<float> widths_dep { paramVars_dep.begin(), paramVars_dep.end() };
       }
-
-    }
-    else{
-      // single dial
-
-      srglobal.wgts.xsec_params.back().id = int(pid);
-
-      std::vector<double> paramVars = sph.isCorrection ? std::vector<double>(1, sph.centralParamValue) : sph.paramVariations;
-      srglobal.wgts.xsec_params.back().vals.clear();
-      for(const auto& v: paramVars) srglobal.wgts.xsec_params.back().vals.push_back(v);
+      
 
     }
 
