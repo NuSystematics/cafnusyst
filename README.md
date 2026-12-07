@@ -6,10 +6,10 @@ This package provides tools to produce new flattened CAF files with updated caf:
 
 ## duneanaobj
 
-`duneanaobj` version `v03_15_00` or later
+`duneanaobj` version `v04_01_01` or later
 
 ```
-setup duneanaobj v03_15_00 -qe26:prof
+setup duneanaobj v04_01_01 -qe26:prof
 ```
 
 ## nusystematics

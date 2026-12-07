@@ -20,7 +20,7 @@ if(CMAKE_BUILD_TYPE STREQUAL "")
   set(CMAKE_BUILD_TYPE DebWithRelInfo)
 endif()
 
-find_package(nusystematics 2.00.03 REQUIRED)
+find_package(nusystematics 3.00.00 REQUIRED)
 
 find_package(duneanaobj REQUIRED)
 
